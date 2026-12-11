@@ -1,4 +1,7 @@
-FROM node:22-alpine AS builder
+# The browser bundle is static files: js, css, html, wasm. Building it once on
+# the build platform and copying the result into each target's Nginx stage
+# keeps the arm64 leg from running the whole Node toolchain under emulation.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
 
 WORKDIR /app
 
