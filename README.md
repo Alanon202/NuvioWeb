@@ -43,7 +43,7 @@ Open `http://localhost:4173`. The preview listens on all network interfaces by d
 
 ## Self-host with Docker
 
-### Quick deploy
+### Quick Deploy with Docker
 
 On an AMD64 Linux host with Docker Compose and `curl`, download the published configuration into a dedicated directory.
 
