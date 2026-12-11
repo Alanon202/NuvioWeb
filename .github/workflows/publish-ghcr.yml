@@ -50,6 +50,12 @@ jobs:
           fi
           echo "Tag $GITHUB_REF_NAME matches package.json $package_version."
 
+      # Buildx needs binfmt registered before it can assemble a multi-arch
+      # image, otherwise the arm64 half of the build runs under the host
+      # architecture and fails at exec time.
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
 
@@ -149,7 +155,7 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
             NUVIO_BUILD_CHANNEL=${{ github.ref_type == 'tag' && 'stable' || 'nightly' }}
@@ -164,7 +170,7 @@ jobs:
         with:
           context: .
           file: ./services/trakt-auth-bridge/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.trakt-meta.outputs.tags }}
           labels: ${{ steps.trakt-meta.outputs.labels }}
@@ -176,7 +182,7 @@ jobs:
         with:
           context: .
           file: ./services/mdblist-bridge/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.mdblist-meta.outputs.tags }}
           labels: ${{ steps.mdblist-meta.outputs.labels }}
@@ -188,7 +194,7 @@ jobs:
         with:
           context: .
           file: ./services/debrid-api-bridge/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.debrid-meta.outputs.tags }}
           labels: ${{ steps.debrid-meta.outputs.labels }}
@@ -200,7 +206,7 @@ jobs:
         with:
           context: .
           file: ./services/external-return-bridge/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.external-return-meta.outputs.tags }}
           labels: ${{ steps.external-return-meta.outputs.labels }}
@@ -214,7 +220,7 @@ jobs:
         with:
           context: .
           file: ./services/transcode-bridge/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.transcode-meta.outputs.tags }}
           labels: ${{ steps.transcode-meta.outputs.labels }}
